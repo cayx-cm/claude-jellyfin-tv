@@ -31,6 +31,7 @@ Keep the official Jellyfin app installed until this is confirmed working.
 - Tizen 7+ needs a Samsung certificate: the owner signed in to their Samsung account in Chrome; the installer reported "device profile pushed to TV".
 - Then every connect gave "ADB connection closed" (two installer windows had connected; the installer held a stale link). Fix: owner closed and reopened the installer, one window only.
 - 14:33: connected, clicked Install TizenBrew, installer showed "Package installed".
+- After install, TizenBrew on the TV asked for Developer Mode Host PC IP `127.0.0.1` (it drives the TV's own debug service). Set that on the TV and power-cycle. To reinstall from the PC later, set it back to `192.168.0.60` first.
 - Gotcha for next time: use one installer window; if "ADB connection closed" appears, restart the installer.
 
 ## Router address reservation
