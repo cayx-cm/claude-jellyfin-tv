@@ -20,9 +20,20 @@ All times AWST.
 3. **PC installer:** pick the TV and click Install TizenBrew. If the TV runs Tizen 7 or newer (2023+ models), it asks you to sign in to a Samsung account to create a certificate. Follow its prompts (you sign in; I don't).
 4. **TV:** open TizenBrew from Apps. In its module manager, add the GitHub module `cayx-cm/claude-jellyfin-tv`.
 5. Open "Jellyfin" from TizenBrew, sign in to Jellyfin as usual. You should see the rotating banner on Home and on Movies, Shows, Cartoons and Anime.
-6. **Router (recommended):** reserve `192.168.0.60` for this PC (DHCP reservation), so the TV keeps finding the server.
+6. **Router:** done 2026-11-28 14:11 AWST (owner asked). See "Router address reservation" below.
 
 Keep the official Jellyfin app installed until this is confirmed working.
+
+## Router address reservation
+
+So the TV always finds the server at the same address.
+
+- Router: TP-Link Archer BE400 at `http://192.168.0.1`, Advanced > Network > DHCP Server > Address Reservation.
+- Entry: `DESKTOP-BVVCMAO`, MAC `DC-56-7B-2D-D4-B5` (this PC's "Wi-Fi 2" adapter), reserved IP `192.168.0.60`, status On. Picked from the router's own connected-devices list.
+- Evidence: the entry is still listed with its switch on after a full page reload; the PC still has `192.168.0.60` and `http://192.168.0.60:8096/web/` returns `200`. Nothing disconnected (the PC already had this address).
+- Not changed: a firmware update notice was closed with the X, not installed.
+- If the PC ever uses a different network adapter (cable, new Wi-Fi card), it gets a different MAC, so add a reservation for that one too.
+- Undo: same page, Modify > delete the entry.
 
 ## Not verified
 
