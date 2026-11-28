@@ -134,6 +134,16 @@ Tests (PC browser at 1920×1080 with the TV settings, cards without the zoom cla
 | Grown card (5%, plus the 3 px ring on TV) clipped by any box around it (`overflow` or `contain`), every card on home, two libraries, "See all", a show and a film page | PC 1100 and 1920 wide: 0 of 23–118 per page. TV: 0 after the title-page fix (was 2 per title page). Check confirmed by putting `contain: content` back: all 76 library cards flagged |
 | PC (no TV settings): library banner, rows, title page, Back | unchanged |
 
+### Round 5: row titles between rows (owner report ~16:50 AWST)
+
+Owner: moving down through rows, the remote stops on the row's title between rows; it should go from one row's cards straight to the next.
+
+Cause: on library pages the genre row titles ("Drama >", "Mystery >") are links that "Library home" adds, so Jellyfin's remote navigation stops on them. The home page doesn't have this: Jellyfin doesn't make its row titles links in TV mode.
+
+Fix (`claude-library-home.js`): on TV the title links get `tabindex="-1"`, which Jellyfin's remote navigation skips; a pointer can still click them, and "See all" at the bottom stays reachable.
+
+Tests (TV settings, real key codes): Movies and Cartoons libraries, Down through every row then Up back: card → card on every step, "See all" last; Up from the top row → the menu on the open library. Home page: card → card (already). PC (no TV settings): all 4 title links still reachable with the keyboard.
+
 ## Not verified
 
 - Anything on the TV itself beyond the installer's "Package installed": the module, playback, subtitles, remote keys, sign-in staying put after a TV restart.
