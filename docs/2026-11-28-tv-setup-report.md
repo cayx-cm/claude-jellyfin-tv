@@ -108,6 +108,32 @@ Fix (`claude-tv-library-tabs.js`): the menu handles its own keys. Left/Right mov
 
 Tests (TV settings in the PC browser, real TV key codes sent to the page, page focused): OK then an immediate Right and a late key-made click → the OK'd library opens, focus on the Right'd item; Jellyfin focusing a card on its own → back to the menu; Down → into the rows and stays; Back (10009) twice → previous pages with the white bar on their own items; OK, Right, OK quickly → second library opens 1.5 s later; Up → nothing. All passed. Diagnostic v5 now logs, per key, where focus ended up, to confirm on the TV at the next use.
 
+### Round 4: library flash, card spacing, cut-off ring, menu jumps (owner report ~16:25 AWST)
+
+Owner: opening a library shows Jellyfin's full card grid for about half a second before the library layout; thumbnails not evenly spaced; the focused card's white border is cut off (and on the PC, cards are cut off when hovered, photos).
+
+Causes found:
+- **Grid flash:** the library layout hid Jellyfin's grid only once its own data had loaded (0.3–1 s on the TV).
+- **Cut-off ring / hover:** Jellyfin gives every card `contain: content`, which clips anything drawn outside the card's box. The 5% grow (hover on PC, remote focus on TV) reaches past the card's left edge, so the poster and the TV's white ring were cut flat on that side (and about 1.5 px at the top on TV). My earlier clipping checks only looked at `overflow`, so they missed it.
+- **Spacing:** home rows had a 0.45em gap (about 7–9 px), library rows Jellyfin's 1.2em (18–24 px); a grown card (about 9 px a side) also covered its neighbours on the home rows.
+- **Menu jumps (TV log 16:18 AWST, v5 per-key focus):** Jellyfin keeps recent pages and, on reopening one, puts focus back where it was when you left: the menu item pressed then. Open Shows, Cartoons, then Shows again → the white bar jumped to Cartoons. Up from the rows also landed on the nearest item (often Home), not the open library. After Back, focus sat on Jellyfin's hidden grid (its view button).
+- **Title pages with nothing focused (found while testing):** Jellyfin opens a title page without a page-change event, so for up to 0.4 s the layout's "hide the grid" rule, aimed at every `libraryPage`, also hid the title page; Jellyfin then found nothing to focus. The TV log shows the same ("KEY 13 -> nothing | #/list").
+
+Fixes: `claude-library-home.js` hides Jellyfin's grid from the moment a library opens (8 s safety net), aims its hiding only at `#moviesPage` / `#tvRecommendedPage`, follows Jellyfin's `viewshow` event at once, moves focus from the hidden grid to the first card, and drops the zoom class on the TV like Jellyfin's own TV cards. `cinema.css` (saved through Jellyfin's branding settings, `tests\claude-verify-save.ps1` → MATCH): `.card { contain: layout style }` (no clipping), a 1.2em gap on the home rows too, and on TV 1em of room left of the title page's Cast & Crew / More Like This rows (no side padding there, so their first card was cut too). `claude-tv-performance.js`: the focused card is drawn above its neighbours. `claude-tv-library-tabs.js`: while the remote is used on the menu, focus moved anywhere else (another menu item included) goes back to the item the remote was on; Up from the page lands on the open page's item.
+
+Tests (PC browser at 1920×1080 with the TV settings, cards without the zoom class as on the TV, real key codes):
+
+| Check | Result |
+|---|---|
+| Jellyfin grid visible while opening Movies, Cartoons, Shows, Anime, Cartoons, Home, Shows from the menu | 0 of about 200 checks each |
+| Menu focus after each OK, including reopened pages | stays on the item pressed |
+| Up from the rows | lands on the open library |
+| Open a title from a library row (twice), a genre list, "See all", then Back | Play button / first card focused, Back → a visible card |
+| Gap between cards, home and library rows | 24 px everywhere (PC: 17.8 px everywhere) |
+| Focused card ring vs neighbours | 12 px clear each side, card drawn on top |
+| Grown card (5%, plus the 3 px ring on TV) clipped by any box around it (`overflow` or `contain`), every card on home, two libraries, "See all", a show and a film page | PC 1100 and 1920 wide: 0 of 23–118 per page. TV: 0 after the title-page fix (was 2 per title page). Check confirmed by putting `contain: content` back: all 76 library cards flagged |
+| PC (no TV settings): library banner, rows, title page, Back | unchanged |
+
 ## Not verified
 
 - Anything on the TV itself beyond the installer's "Package installed": the module, playback, subtitles, remote keys, sign-in staying put after a TV restart.
