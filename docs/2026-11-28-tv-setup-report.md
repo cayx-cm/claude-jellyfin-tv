@@ -171,6 +171,15 @@ Owner: use the Jellyfin icon, but purple and red instead of purple and blue, to 
 - The reopened installer asked for the Samsung sign-in again (completed by itself in Chrome), then: `Resigning package → Parsing package → Installing package → Package installed` in 3.6 s, no error, over 1.0.1. So the certificate stays the same across sign-ins and updates keep the Jellyfin sign-in.
 - Not verified by me: the icon as it appears on the TV.
 
+### Round 9: icon as a tile (owner photo ~17:50 AWST)
+
+Owner photo: the bare logo was too big and out of place next to the other apps' tiles. Owner: "let me review before you push new icons. generate 4 options."
+
+- Four 512 px tile options ([tools/icon-options.ps1](../tools/icon-options.ps1)): dark tile + logo; purple-red tile + white logo; dark tile + logo + "Home"; wine tile with logo and "Home" side by side. The owner picked 3.
+- 1.0.3 (option 3 at 512 px) installed; owner: "very sharp and pixelated compared to the jellyfin logo". Samsung's design page lists only store artwork sizes (1920×1080, 512×423), nothing for the on-device icon. Likely cause: the TV shrinks a 512 px icon to a ~180–250 px tile in one rough step.
+- 1.0.4: the same tile drawn directly at 256 px ([tools/icon-tile.ps1](../tools/icon-tile.ps1)). Package 13,575 bytes, SHA-256 `1B84C300…955B93`. Installed over 1.0.3: `Resigning package → Parsing package → Installing package → Package installed`, no error. Owner checked it on the TV: "Looks good".
+- The installer asks for the Samsung sign-in again for most installs; once Chrome's Samsung session expired (owner signed in), and once the installer restarted itself right after a sign-in (17:54 AWST) and forgot it.
+
 ## Not verified
 
 - Anything on the TV itself beyond the installer's "Package installed": the module, playback, subtitles, remote keys, sign-in staying put after a TV restart.
