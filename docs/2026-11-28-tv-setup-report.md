@@ -36,6 +36,16 @@ Keep the official Jellyfin app installed until this is confirmed working.
 - Opening it again did not help: it keeps closing (crash loop). Matches open TizenBrew issues 234 ("Service Started loop", since May 2026, no maintainer fix) and 248 (Nov 2026, recent Samsung firmware). One user (issue 174, different TV) fixed a loop by going back to v2.0.1; another (issue 249, 2024 Tizen 8 TV) has v2.0.5 working. Installed here: v2.0.5 (latest release, 8 Mar 2026). Status at this point: blocked, owner to choose next step.
 - Gotcha for next time: use one installer window; if "ADB connection closed" appears, restart the installer.
 
+## Plan B: our own small TV app ("Jellyfin Home"), no TizenBrew
+
+Why: TizenBrew opens a site module by navigating its own app to the site (`location.href = module.appPath`, `tizenbrew-ui/src/components/WebSocketClient.js`). Its crashing debug mode is only needed to inject scripts, and our module needs none (Jellyfin's web app picks TV layout itself when `browser.tv`, `layoutManager.js`). So a plain Tizen web app that does the same navigation gives the same result without TizenBrew.
+
+- Source: `tizen-app/` (`config.xml`, `index.html`, `main.js`, `icon.png` from jellyfin-tizen). Package `dist/JellyfinHome.wgt` (unsigned; the TizenBrew Installer signs it with the owner's Samsung certificate when installing).
+- What it does: registers the remote's media and colour keys, checks `http://192.168.0.60:8096/System/Info/Public` answers, then opens `http://192.168.0.60:8096/web/index.html`. If the server doesn't answer it says so (OK = retry, Back = close).
+- App id `CxJfWebTv1.JellyfinServer`, name "Jellyfin Home", so it sits next to the official "Jellyfin" app.
+- Checks on the PC: `config.xml` parses, `main.js` compiles (`node --check`), the server answers the check cross-origin (`200`, `Access-Control-Allow-Origin: *`), package lists the 4 files.
+- Install needs Host PC IP back on `192.168.0.60` (the TV only accepts installs from that address). After that the app doesn't need Developer Mode or TizenBrew.
+
 ## Router address reservation
 
 So the TV always finds the server at the same address.
