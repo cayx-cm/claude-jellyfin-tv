@@ -1,0 +1,23 @@
+# claude-jellyfin-tv
+
+A [TizenBrew](https://github.com/reisxd/TizenBrew) module that opens our Jellyfin server's own web app full screen on a Samsung TV. The official Samsung app ships its own copy of Jellyfin, so server add-ons (Media Bar, Home Screen Sections, JavaScript Injector scripts) never load there. Through this module they do, exactly as in a browser.
+
+- Server: `http://192.168.0.60:8096/web/` (`websiteURL` in `package.json`).
+- `userScript.js` only switches Jellyfin to TV display mode on first start.
+- Remote: arrows, OK and Back work as in the Jellyfin app; media keys and the four colour keys are passed to Jellyfin.
+
+## Add to the TV
+
+1. TizenBrew installed on the TV (see its guide).
+2. In TizenBrew: Module Manager > Add GitHub module > `cayx-cm/claude-jellyfin-tv`.
+3. Open "Jellyfin" from TizenBrew and sign in.
+
+## Change the server address
+
+Edit `websiteURL` in `package.json`, push, then in TizenBrew remove and add the module again. The PC running Jellyfin should keep a fixed address (a DHCP reservation in the router).
+
+## Remove
+
+Module Manager > remove the module. To remove TizenBrew itself, uninstall it from the TV's Apps like any other app.
+
+Built from the idea in [Vishkky/jellyfin-tizenbrew](https://github.com/Vishkky/jellyfin-tizenbrew) (MIT).
