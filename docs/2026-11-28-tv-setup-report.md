@@ -144,6 +144,12 @@ Fix (`claude-library-home.js`): on TV the title links get `tabindex="-1"`, which
 
 Tests (TV settings, real key codes): Movies and Cartoons libraries, Down through every row then Up back: card → card on every step, "See all" last; Up from the top row → the menu on the open library. Home page: card → card (already). PC (no TV settings): all 4 title links still reachable with the keyboard.
 
+### Round 6: efficiency review (owner request ~17:00 AWST)
+
+Owner: "review all changes we've made, the scripts we've created, ensure everything is efficient and smart." Full write-up: [claude-jellyfin-theme/docs/2026-11-28-efficiency-review-report.md](file:///E:/10-projects/claude-jellyfin-theme/docs/2026-11-28-efficiency-review-report.md).
+
+TV log 16:56 AWST confirmed home rows go card to card and the menu stays put. It also showed the library layout's check taking 816 ms once when opening Movies, and the banner timer 199 ms once; both are reduced (see the report). "TV diagnose (temporary)" is now switched off in JS Injector: it wrapped timers and watched the page on every TV session.
+
 ## Not verified
 
 - Anything on the TV itself beyond the installer's "Package installed": the module, playback, subtitles, remote keys, sign-in staying put after a TV restart.
