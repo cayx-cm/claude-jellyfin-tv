@@ -19,7 +19,9 @@ Version 1.0.1 (2026-11-28), from the efficiency review:
 - `main.js`: pressing OK during the 4 s automatic retry no longer starts a second check alongside it (the timed retry is cancelled).
 - `config.xml`: dropped the unused `network.public` permission (`internet` covers the page).
 
-Installing a new version over the old one keeps the app's data (Jellyfin sign-in), as long as the same Samsung certificate signs it.
+Updating: the TV only accepts a new version over the old one if the same Samsung certificate signs it. The installer made a new certificate on 2026-11-28 (the first one was gone), so 1.0.0 had to be deleted on the TV before 1.0.1 would install ("Author certificate not match"), and Jellyfin needed signing in again. Installing 1.0.1 a second time over itself then worked, so later updates with this certificate should install over the top. If the installer ever makes a new certificate again, delete the app on the TV first.
+
+Install steps that worked (2026-11-28): owner opens `TizenBrewInstaller-win-x64.exe` (one window only); in Chrome, `http://localhost:8091/ui/dist/index.html/desktop`, TV IP `192.168.0.217`, Enter; "Select file to install" with the `.wgt`; if it says "Resigning required", sign in to Samsung (an already signed-in Chrome completes by itself), then install again. "ADB connection closed" or "Could not connect to the SDB Daemon": close and reopen the installer, and restart the TV by holding the power button until the Samsung logo.
 
 ## Add to the TV (TizenBrew module)
 

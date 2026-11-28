@@ -150,6 +150,17 @@ Owner: "review all changes we've made, the scripts we've created, ensure everyth
 
 TV log 16:56 AWST confirmed home rows go card to card and the menu stays put. It also showed the library layout's check taking 816 ms once when opening Movies, and the banner timer 199 ms once; both are reduced (see the report). "TV diagnose (temporary)" is now switched off in JS Injector: it wrapped timers and watched the page on every TV session.
 
+### Round 7: Jellyfin Home 1.0.1, TizenBrew removed (owner request ~17:15 AWST)
+
+Owner: remove TizenBrew; keep Developer Mode on; the address is reserved; reinstall the app with the review's fixes.
+
+- **App 1.0.1** (`tizen-app/main.js`, `config.xml`): OK during the automatic retry no longer starts a second check alongside it; unused `network.public` permission removed; version 1.0.0 → 1.0.1. `node --check` passes; `config.xml` parses (version 1.0.1). Package `dist/JellyfinHome.wgt` 6,486 bytes, SHA-256 `298E2429…B4A2CF`, checked again in the installer page before each install.
+- **Blocked once:** claude-guard refused my starting the TizenBrew Installer (owner-only); the owner opened it.
+- **Installer link stuck:** a closed browser-pane tab still held the installer's TV link ("ADB connection closed"), then the TV refused connections ("Could not connect to the SDB Daemon") although it reported `developerMode 1`, `developerIP 192.168.0.60` and port 26101 open. Fixed by the owner reopening the installer and restarting the TV (power button held).
+- **Certificate:** the installer made a new Samsung certificate (Chrome's existing Samsung sign-in completed by itself: "Certificate creation was successful"). The TV refused the update: `install failed[118, -11], reason: Author certificate not match`. The owner deleted Jellyfin Home 1.0.0 on the TV; 1.0.1 then installed: `Resigning package → Parsing package → Installing package → Package installed` with no error. A second install over it gave the same clean sequence in 1.2 s, so updates with this certificate work.
+- **TizenBrew:** the owner deletes it on the TV (there's no remote uninstall: the installer has none and the TV's network API doesn't answer app requests).
+- Not verified by me: the app opening on the TV and Jellyfin sign-in (owner signs in once, as the app's data went with 1.0.0).
+
 ## Not verified
 
 - Anything on the TV itself beyond the installer's "Package installed": the module, playback, subtitles, remote keys, sign-in staying put after a TV restart.
