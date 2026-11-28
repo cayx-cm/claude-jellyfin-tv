@@ -59,6 +59,25 @@ So the TV always finds the server at the same address.
 - If the PC ever uses a different network adapter (cable, new Wi-Fi card), it gets a different MAC, so add a reservation for that one too.
 - Undo: same page, Modify > delete the entry.
 
+## Performance pass (Netflix / Prime approach)
+
+The owner reported the app felt clunky with poor animation. A temporary diagnostic (`tests/claude-tv-diagnose.js`, public JS Injector script, Tizen only) measured frame rate on the TV and uploaded it via `ClientLog/Document` (files in `C:\ProgramData\Jellyfin\Server\log\upload_*.log`).
+
+Fixes (theme repo, branch `tv-performance`, commit 723a314; all TV only):
+- New public script `scripts/claude-tv-performance.js`: images requested at TV size (Media Bar backdrops were full 4K), no `backdrop-filter`/blur, no Media Bar zoom, no card transitions/shadows.
+- `claude-mediabar-rotate.js` and `claude-library-home.js`: banner stands still while scrolled away; layout re-measured only when something changed (was every 0.4 s).
+
+| Test (TV, 10 s slices) | Frame rate | Stutters (>50 ms) | Worst frame |
+|---|---|---|---|
+| v2, idle home, before | 27.2 fps | 56 / 15 s | 583 ms |
+| v2, idle home, blur + zoom off | 58.3 fps | 3 | 117 ms |
+| v3, browsing with remote, slices 2–5 (after) | 50.6–54.9 fps | 4–8 | 133–350 ms |
+| v3, first 10 s after opening (after) | 27.5 fps | 30 | 400 ms |
+
+Evidence: upload log `upload_Jellyfin Web_12.4.0_20261128073228_….log` (15:32 AWST); backdrop now `1920x1080 … maxWidth=1920`. Server script SHA-1s match the committed files.
+
+Remaining: the first ~10 s after opening (page and pictures loading) still stutter. Remove the diagnostic script once tuning is done.
+
 ## Not verified
 
 - Anything on the TV itself beyond the installer's "Package installed": the module, playback, subtitles, remote keys, sign-in staying put after a TV restart.
