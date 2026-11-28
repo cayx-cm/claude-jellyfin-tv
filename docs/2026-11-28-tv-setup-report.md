@@ -161,6 +161,16 @@ Owner: remove TizenBrew; keep Developer Mode on; the address is reserved; reinst
 - **TizenBrew:** the owner deletes it on the TV (there's no remote uninstall: the installer has none and the TV's network API doesn't answer app requests).
 - Not verified by me: the app opening on the TV and Jellyfin sign-in (owner signs in once, as the app's data went with 1.0.0).
 
+### Round 8: own icon (owner request ~17:45 AWST)
+
+Owner: use the Jellyfin icon, but purple and red instead of purple and blue, to tell it apart from the official app.
+
+- Icon: Jellyfin's logo (512×512, from jellyfin-tizen, in commit `13f6d93`) recoloured by [tools/recolor-icon.ps1](../tools/recolor-icon.ps1): fits where each pixel sits on the purple → blue gradient (from 95,465 solid gradient pixels), separates any white mixed in at the edges, and swaps only the gradient colour to purple → `#c8202f`. White ring, edges and transparency unchanged (checked by eye).
+- Jellyfin Home 1.0.2: package 38,190 bytes, SHA-256 `FA5E4DEE…430CE5`. Handed to the installer page from a temporary local file server (127.0.0.1 only, stopped afterwards) instead of pasting it, and its hash checked in the page.
+- Installer link stuck again after I closed its page while connected ("ADB connection closed", then "Could not connect to the SDB Daemon"); the owner reopened the installer and restarted the TV.
+- The reopened installer asked for the Samsung sign-in again (completed by itself in Chrome), then: `Resigning package → Parsing package → Installing package → Package installed` in 3.6 s, no error, over 1.0.1. So the certificate stays the same across sign-ins and updates keep the Jellyfin sign-in.
+- Not verified by me: the icon as it appears on the TV.
+
 ## Not verified
 
 - Anything on the TV itself beyond the installer's "Package installed": the module, playback, subtitles, remote keys, sign-in staying put after a TV restart.
