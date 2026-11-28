@@ -44,6 +44,8 @@ Why: TizenBrew opens a site module by navigating its own app to the site (`locat
 - What it does: registers the remote's media and colour keys, checks `http://192.168.0.60:8096/System/Info/Public` answers, then opens `http://192.168.0.60:8096/web/index.html`. If the server doesn't answer it says so (OK = retry, Back = close).
 - App id `CxJfWebTv1.JellyfinServer`, name "Jellyfin Home", so it sits next to the official "Jellyfin" app.
 - Checks on the PC: `config.xml` parses, `main.js` compiles (`node --check`), the server answers the check cross-origin (`200`, `Access-Control-Allow-Origin: *`), package lists the 4 files.
+- Icon replaced with a small drawn one (4 KB) so the package (6,419 bytes, SHA-256 `B4D1B205…871E`) could be handed to the installer's file picker from the browser pane; the hash was checked in the page before handing over.
+- Installed: owner set Host PC IP to `192.168.0.60` (TV reported `developerIP 192.168.0.60`), installer connected, "Select file to install" with `JellyfinHome.wgt` → "Package installed". Launching it over the TV's network API (`POST :8001/api/v2/applications/…`) timed out, so the first launch is from the TV's Apps.
 - Install needs Host PC IP back on `192.168.0.60` (the TV only accepts installs from that address). After that the app doesn't need Developer Mode or TizenBrew.
 
 ## Router address reservation
