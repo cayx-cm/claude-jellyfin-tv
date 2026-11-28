@@ -14,10 +14,12 @@ The TV runs our own small app, "Jellyfin Home", instead of the TizenBrew module 
 - Install: Developer Mode on with Host PC IP `192.168.0.60`, then in the TizenBrew Installer "Select file to install" > `JellyfinHome.wgt`. Steps and evidence: [docs/2026-11-28-tv-setup-report.md](docs/2026-11-28-tv-setup-report.md).
 - If the server can't be reached it shows a message and retries up to 3 times (OK retries, Back closes).
 
-To fix at the next reinstall (small, not worth a reinstall on their own; found in the 2026-11-28 review):
+Version 1.0.1 (2026-11-28), from the efficiency review:
 
-- `main.js` `fail()`: pressing OK during the 4 s retry wait starts a second attempt alongside the timed one. Keep the timer and `clearTimeout` it in `connect()`.
-- `config.xml`: the `network.public` privilege isn't used (`internet` covers the page). Remove it.
+- `main.js`: pressing OK during the 4 s automatic retry no longer starts a second check alongside it (the timed retry is cancelled).
+- `config.xml`: dropped the unused `network.public` permission (`internet` covers the page).
+
+Installing a new version over the old one keeps the app's data (Jellyfin sign-in), as long as the same Samsung certificate signs it.
 
 ## Add to the TV (TizenBrew module)
 

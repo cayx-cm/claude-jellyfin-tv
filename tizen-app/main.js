@@ -23,8 +23,10 @@
 
     var failed = false;
     var tries = 0;
+    var retryTimer = null;   // the automatic retry, cancelled if OK starts one first (one check at a time)
 
     function connect() {
+        clearTimeout(retryTimer);
         tries++;
         failed = false;
         show('Connecting to the server…');
@@ -46,7 +48,7 @@
     function fail(msg) {
         failed = true;
         show(msg, 'Is the PC on? Press OK to try again, or Back to close.');
-        if (tries < 3) setTimeout(function () { if (failed) connect(); }, 4000);
+        if (tries < 3) retryTimer = setTimeout(function () { if (failed) connect(); }, 4000);
     }
 
     document.addEventListener('keydown', function (e) {
