@@ -24,6 +24,15 @@ All times AWST.
 
 Keep the official Jellyfin app installed until this is confirmed working.
 
+## TizenBrew install log (2026-11-28, AWST)
+
+- TV: Samsung QA77S90DAEXXY (2024, Tizen 8) at `192.168.0.217`, read from the TV's own `http://192.168.0.217:8001/api/v2/`.
+- First tries: "Could not connect to the SDB Daemon". The TV reported `developerMode 0`. The owner turned Developer Mode on (12345 on the Apps page, Host PC IP `192.168.0.60`) and unplugged the TV; port 26101 then opened.
+- Tizen 7+ needs a Samsung certificate: the owner signed in to their Samsung account in Chrome; the installer reported "device profile pushed to TV".
+- Then every connect gave "ADB connection closed" (two installer windows had connected; the installer held a stale link). Fix: owner closed and reopened the installer, one window only.
+- 14:33: connected, clicked Install TizenBrew, installer showed "Package installed".
+- Gotcha for next time: use one installer window; if "ADB connection closed" appears, restart the installer.
+
 ## Router address reservation
 
 So the TV always finds the server at the same address.
@@ -37,7 +46,7 @@ So the TV always finds the server at the same address.
 
 ## Not verified
 
-- Anything on the TV itself: TizenBrew install, playback, subtitles, remote keys, sign-in staying put after a TV restart.
+- Anything on the TV itself beyond the installer's "Package installed": the module, playback, subtitles, remote keys, sign-in staying put after a TV restart.
 - How long a Tizen 7+ certificate lasts (TizenBrew's docs don't say); if TizenBrew stops opening one day, re-run the installer.
 - Whether Developer Mode can be switched off afterwards without breaking TizenBrew (not stated in the docs).
 
