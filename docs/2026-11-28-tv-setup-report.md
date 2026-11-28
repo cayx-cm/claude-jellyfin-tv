@@ -76,7 +76,27 @@ Fixes (theme repo, branch `tv-performance`, commit 723a314; all TV only):
 
 Evidence: upload log `upload_Jellyfin Web_12.4.0_20261128073228_….log` (15:32 AWST); backdrop now `1920x1080 … maxWidth=1920`. Server script SHA-1s match the committed files.
 
-Remaining: the first ~10 s after opening (page and pictures loading) still stutter. Remove the diagnostic script once tuning is done.
+Remaining after round 1: the first ~10 s after opening (page and pictures loading) still stutter.
+
+### Round 2: proportions, top menu, banners (owner photos, 15:50–16:05 AWST)
+
+Owner reports: no library buttons in the TV top bar; flicker between focus box and underline; rough switch to Home; oversized layout (photos: two-row top bar with Jellyfin's tab strip, clipped teal home circle, huge "My Media").
+
+Diagnostic v4 (`upload_…20261128074957….log`, 15:49 AWST) measured the real TV: window 1920×1080, dpr 1, **root text 27px** (Jellyfin's TV mode is 125% of the browser default; the Samsung's default is ~21.6px, a PC's 16px), top bar 174px, 4 cards per row, section titles 48.6px. Scrolling inside a page was smooth (52–61 s: no slow frames); stutter came from opening pages (1.0–1.4 s long tasks), the Library home 0.4 s check (100–350 ms when it read the scroll position during page loads), and Jellyfin's own start-up bitrate test (5.6 MB).
+
+Why earlier checks missed things: my "TV-size" browser test used 20px text, the TV 27px, so items that fitted in my test wrapped on the TV.
+
+Fixes (theme repo `tv-performance`; all TV only, PC verified unchanged):
+- Text pinned to 20px on the Samsung, so the PC test at 1920×1080 now equals the TV (checked with a simulated 27px default: still 20px).
+- Netflix-style top menu (`claude-tv-library-tabs.js`): Home, Movies, Shows, Cartoons, Anime; one underline style; replaces the tab strip, back arrow, home circle, page name and "My Media" row; pages without tabs get room for it.
+- Banners off on the TV (home Media Bar and the library page banner); rows as dense as Jellyfin's PC layout (5 wide / 8 posters).
+- Library home no longer reads the scroll position every 0.4 s.
+
+Checked at TV settings (1920×1080, TV mode, TV scripts, simulated Samsung text): home, Movies and Cartoons library pages, "See all" list, a show page, a season page, search. Each: top bar 134px (was 174), no stray top-bar items, menu text lined up with the rows at x=63, no content under the top bar. Remote: Down/Right through rows, Up to the menu, Left/Right along it, OK opens, Back (key code 10009) returns Home with the menu updated.
+
+Not verified on the real TV: the owner is no longer checking the TV, and the TV app was idle (it loads new scripts only when reopened). The diagnostic stays on and uploads the real measurements the next time the app is opened; remove it after that log is read.
+
+Data issue noticed, not changed: "Recently Added Shows" shows Frieren four times (several library entries).
 
 ## Not verified
 
