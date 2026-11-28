@@ -1,5 +1,5 @@
 // TEMPORARY diagnostic (JS Injector, public). Runs only on the Samsung TV (user agent contains "Tizen").
-// v4: (a) the TV's real screen size and layout, so the page can be rebuilt at exactly that size on the PC;
+// v5: keys log where focus went. v4: (a) the TV's real screen size and layout, so the page can be rebuilt at exactly that size on the PC;
 //     (b) what was running at each stutter: every slow frame (>50 ms) with its time, long tasks, slow timers,
 //         downloads finishing, banner slide changes, running animations.
 // 60 s in 10 s slices, then one upload via Jellyfin's client-log endpoint.
@@ -15,7 +15,19 @@
         if (t && t !== window && (t.src || t.href)) add('LOADFAIL ' + short(t.src || t.href));
         else add('ERROR ' + e.message + ' @ ' + short(e.filename) + ':' + e.lineno);
     }, true);
-    document.addEventListener('keydown', function (e) { keys++; add('KEY ' + e.keyCode); }, true);
+    // v5: each key with where the remote's focus ended up and the page (to check the TV menu behaviour).
+    function focusName() {
+        var a = document.activeElement;
+        if (!a || a === document.body) return 'nothing';
+        if (a.closest && a.closest('#claude-tvnav')) return 'menu:' + a.textContent;
+        return String(a.className || a.tagName).split(' ')[0] + (a.textContent ? ':' + a.textContent.trim().slice(0, 20) : '');
+    }
+    document.addEventListener('keydown', function (e) {
+        keys++;
+        var code = e.keyCode;
+        setTimeout(function () { add('KEY ' + code + ' -> ' + focusName() + ' | ' + location.hash.split('?')[0]); }, 250);
+    }, true);
+    window.addEventListener('hashchange', function () { add('PAGE ' + location.hash.split('&')[0].slice(0, 60)); });
 
     // Slow timers: wrap setTimeout / setInterval so any callback over 20 ms is named.
     ['setTimeout', 'setInterval'].forEach(function (name) {

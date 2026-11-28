@@ -98,6 +98,16 @@ Not verified on the real TV: the owner is no longer checking the TV, and the TV 
 
 Data issue noticed, not changed: "Recently Added Shows" shows Frieren four times (several library entries).
 
+### Round 3: menu selection (owner report ~16:10 AWST)
+
+Owner: the menu sometimes starts scrolling the movies, sometimes highlights a different library, and pressing Left/Right around OK opens the neighbouring library.
+
+TV log `upload_…20261128080620….log` (16:06 AWST): root text now 20px on the real TV (round 2 fix confirmed). Each OK caused one page change, and pages took 0.3–1.2 s of busy time to build, so remote presses queued up. The menu used Jellyfin's general focus handling, so: focus could be moved into the rows when a page finished (next Left/Right scrolled the row); after Back, focus returned to the menu item used last (looked like a different library selected); a click made from the OK key could land on whichever item had focus by then.
+
+Fix (`claude-tv-library-tabs.js`): the menu handles its own keys. Left/Right move along it at once; OK opens the item it was pressed on, on key-down (key-made clicks ignored, pointer clicks still work); a further OK within 1.5 s waits, then the last one wins; while the remote is used on the menu, focus Jellyfin moves into the page goes back to the menu; after a page change with no key pressed, focus Jellyfin puts on another menu item moves to the open page's item; Down and Back behave as before.
+
+Tests (TV settings in the PC browser, real TV key codes sent to the page, page focused): OK then an immediate Right and a late key-made click → the OK'd library opens, focus on the Right'd item; Jellyfin focusing a card on its own → back to the menu; Down → into the rows and stays; Back (10009) twice → previous pages with the white bar on their own items; OK, Right, OK quickly → second library opens 1.5 s later; Up → nothing. All passed. Diagnostic v5 now logs, per key, where focus ended up, to confirm on the TV at the next use.
+
 ## Not verified
 
 - Anything on the TV itself beyond the installer's "Package installed": the module, playback, subtitles, remote keys, sign-in staying put after a TV restart.
