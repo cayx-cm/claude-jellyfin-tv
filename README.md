@@ -19,7 +19,13 @@ Version 1.0.1 (2026-11-28), from the efficiency review:
 - `main.js`: pressing OK during the 4 s automatic retry no longer starts a second check alongside it (the timed retry is cancelled).
 - `config.xml`: dropped the unused `network.public` permission (`internet` covers the page).
 
-Version 1.0.2 (2026-11-28): icon is the Jellyfin logo recoloured purple → red (the theme's `#c8202f` in place of Jellyfin's blue), so it stands apart from the official Jellyfin app. Made with [tools/recolor-icon.ps1](tools/recolor-icon.ps1) (run with Windows PowerShell, `powershell.exe -File`) from the original logo in commit `13f6d93`.
+Icon (1.0.4, owner-approved on the TV 2026-11-28): a dark rounded tile like the other TV apps, the Jellyfin logo recoloured purple → red (the theme's `#c8202f` in place of Jellyfin's blue), and "Home" under it, so it stands apart from the official Jellyfin app. 256 × 256 px: at 512 px the TV's own shrinking made the edges jagged. Rebuild it with Windows PowerShell:
+
+- Logo: [tools/recolor-icon.ps1](tools/recolor-icon.ps1) from the original logo in commit `13f6d93` → [tools/logo-purple-red.png](tools/logo-purple-red.png).
+- Tile: `powershell.exe -File tools\icon-tile.ps1 -Logo tools\logo-purple-red.png -Out tizen-app\icon.png -Size 256`.
+- The four options the owner chose from: [tools/icon-options.ps1](tools/icon-options.ps1).
+
+Check a new icon on the TV before pushing it (owner rule).
 
 Updating: the TV only accepts a new version over the old one if the same Samsung certificate signs it. The installer made a new certificate on 2026-11-28 (the first one was gone), so 1.0.0 had to be deleted on the TV before 1.0.1 would install ("Author certificate not match"), and Jellyfin needed signing in again. Installing 1.0.1 a second time over itself then worked, so later updates with this certificate install over the top (confirmed: 1.0.2 installed over 1.0.1, even after reopening the installer and signing in to Samsung again). If the installer ever makes a new certificate again, delete the app on the TV first.
 
